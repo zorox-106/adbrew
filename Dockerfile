@@ -6,22 +6,14 @@ RUN rm /bin/sh && ln -s /bin/bash /bin/sh
 RUN apt-get -y update
 RUN apt-get install -y curl nano wget nginx git
 
-RUN curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | apt-key add -
-RUN echo "deb https://dl.yarnpkg.com/debian/ stable main" | tee /etc/apt/sources.list.d/yarn.list
+# Install Node.js 16 (react-scripts 4.x is incompatible with Node 18+)
+RUN curl -fsSL https://deb.nodesource.com/setup_16.x | bash -
+RUN apt-get install -y nodejs
 
+# Install Yarn via npm (avoids conflict with Debian's cmdtest 'yarn')
+RUN npm install -g yarn
 
-# Mongo
-RUN ln -s /bin/echo /bin/systemctl
-RUN wget -qO - https://www.mongodb.org/static/pgp/server-4.4.asc | apt-key add -
-RUN echo "deb http://repo.mongodb.org/apt/debian buster/mongodb-org/4.4 main" | tee /etc/apt/sources.list.d/mongodb-org-4.4.list
-RUN apt-get -y update
-RUN apt-get install -y mongodb-org
-
-# Install Yarn
-RUN apt-get install -y yarn
-
-# Install PIP
-RUN easy_install pip
+# pip is pre-installed in python:3.8 base image
 
 
 ENV ENV_TYPE staging

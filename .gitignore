@@ -1,0 +1,22 @@
+# Database & temp volumes
+src/db/
+src/tmp/
+*.sqlite3
+mydatabase
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Node / React
+node_modules/
+.eslintcache
+build/
+.yarn/
+
+# Environment / OS
+.DS_Store
+*.log
