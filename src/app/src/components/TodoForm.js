@@ -1,28 +1,16 @@
-import { useState } from "react";
-import { createTodo } from "../api/todoApi";
+import React, { useState } from 'react';
+import { createTodo } from '../api/todoApi';
 
-/**
- * TodoForm.js
- *
- * Controlled form for creating a new todo.
- * Manages its own local state for the input field and submission lifecycle.
- *
- * On successful submission it calls `onSuccess` (provided by the parent)
- * so the parent can trigger a list refresh — no direct data coupling.
- *
- * @param {{ onSuccess: Function }} props
- */
-function TodoForm({ onSuccess }) {
-  const [description, setDescription] = useState("");
+export default function TodoForm({ onSuccess }) {
+  const [description, setDescription] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState(null);
 
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-
-    const trimmed = description.trim();
-    if (!trimmed) {
-      setError("Please enter a todo description.");
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const text = description.trim();
+    if (!text) {
+      setError('Please enter a todo description');
       return;
     }
 
@@ -30,45 +18,37 @@ function TodoForm({ onSuccess }) {
     setError(null);
 
     try {
-      await createTodo(trimmed);
-      setDescription(""); // Reset field on success
-      onSuccess();         // Notify parent to refresh the list
+      await createTodo(text);
+      setDescription('');
+      onSuccess();
     } catch (err) {
-      setError(err.message || "Failed to create todo. Please try again.");
+      setError(err.message || 'Failed to create todo');
     } finally {
       setSubmitting(false);
     }
   };
 
   return (
-    <form className="todo-form" onSubmit={handleSubmit} noValidate>
-      <div className="todo-form__field">
-        <label htmlFor="todo-description" className="todo-form__label">
-          Todo Description
-        </label>
+    <form onSubmit={handleSubmit}>
+      <div className="form-group">
+        <label htmlFor="todo-input">ToDo: </label>
         <input
-          id="todo-description"
+          id="todo-input"
           type="text"
-          className="todo-form__input"
-          placeholder="What needs to be done?"
           value={description}
           onChange={(e) => setDescription(e.target.value)}
+          placeholder="Enter todo..."
           disabled={submitting}
-          autoComplete="off"
         />
       </div>
 
-      {error && <p className="todo-form__error">⚠ {error}</p>}
+      {error && <p className="form-error">{error}</p>}
 
-      <button
-        type="submit"
-        className="todo-form__button"
-        disabled={submitting}
-      >
-        {submitting ? "Adding…" : "Add Todo"}
-      </button>
+      <div style={{ marginTop: '8px' }}>
+        <button type="submit" disabled={submitting}>
+          {submitting ? 'Adding...' : 'Add ToDo!'}
+        </button>
+      </div>
     </form>
   );
 }
-
-export default TodoForm;

@@ -1,215 +1,116 @@
-/* ──────────────────────────────────────────────────────────────────────────
-   App.css — Global styles for the Adbrew Todo app
-   Design: Clean, minimal, dark-accented theme with readable typography.
-   ────────────────────────────────────────────────────────────────────────── */
-
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
-
-/* ── Reset / Base ── */
-*,
-*::before,
-*::after {
+* {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-:root {
-  --color-bg: #f5f7fa;
-  --color-surface: #ffffff;
-  --color-border: #e2e8f0;
-  --color-primary: #4f46e5;       /* Indigo */
-  --color-primary-hover: #4338ca;
-  --color-primary-disabled: #a5b4fc;
-  --color-text-primary: #1e293b;
-  --color-text-secondary: #64748b;
-  --color-success: #10b981;
-  --color-error: #ef4444;
-  --color-error-bg: #fef2f2;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --shadow-card: 0 1px 3px rgba(0,0,0,0.08), 0 4px 16px rgba(0,0,0,0.06);
-  --font: "Inter", system-ui, sans-serif;
-  --transition: 0.18s ease;
-}
-
 body {
-  font-family: var(--font);
-  background-color: var(--color-bg);
-  color: var(--color-text-primary);
-  line-height: 1.6;
-  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background-color: #f4f6f9;
+  color: #333;
+  padding: 40px 20px;
 }
 
-/* ── App Shell ── */
-.app {
-  max-width: 680px;
+.App {
+  max-width: 600px;
   margin: 0 auto;
-  padding: 40px 20px 80px;
 }
 
-/* ── Header ── */
-.app__header {
-  text-align: center;
-  margin-bottom: 48px;
-}
-
-.app__title {
-  font-size: 2.25rem;
-  font-weight: 700;
-  color: var(--color-primary);
-  letter-spacing: -0.5px;
-}
-
-.app__subtitle {
-  margin-top: 6px;
-  font-size: 1rem;
-  color: var(--color-text-secondary);
-}
-
-/* ── Sections ── */
-.app__main {
+.container {
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 24px;
 }
 
-.app__section {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: 28px 32px;
-  box-shadow: var(--shadow-card);
+.section {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
-.app__section-title {
-  font-size: 1.125rem;
-  font-weight: 600;
-  color: var(--color-text-primary);
-  margin-bottom: 20px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--color-border);
+h1 {
+  font-size: 1.4rem;
+  margin-bottom: 16px;
+  color: #222;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 8px;
 }
 
-/* ── Form ── */
-.todo-form {
+.todo-list {
+  list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 8px;
 }
 
-.todo-form__field {
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 6px;
+}
+
+.todo-icon {
+  color: #28a745;
+  font-weight: bold;
+}
+
+.status-text {
+  color: #6c757d;
+  font-size: 0.95rem;
+}
+
+.status-text.error,
+.form-error {
+  color: #dc3545;
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+.form-group {
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
-.todo-form__label {
-  font-size: 0.875rem;
+.form-group label {
   font-weight: 500;
-  color: var(--color-text-secondary);
+  font-size: 0.95rem;
 }
 
-.todo-form__input {
+.form-group input {
   width: 100%;
-  padding: 10px 14px;
-  font-family: var(--font);
+  padding: 10px 12px;
   font-size: 1rem;
-  color: var(--color-text-primary);
-  background: var(--color-bg);
-  border: 1.5px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border: 1px solid #ced4da;
+  border-radius: 6px;
   outline: none;
-  transition: border-color var(--transition), box-shadow var(--transition);
 }
 
-.todo-form__input:focus {
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+.form-group input:focus {
+  border-color: #0d6efd;
 }
 
-.todo-form__input:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.todo-form__error {
-  font-size: 0.875rem;
-  color: var(--color-error);
-  background: var(--color-error-bg);
-  border-radius: var(--radius-md);
-  padding: 8px 12px;
-}
-
-.todo-form__button {
-  align-self: flex-start;
-  padding: 10px 24px;
-  font-family: var(--font);
-  font-size: 0.9375rem;
-  font-weight: 600;
+button {
+  padding: 8px 18px;
+  font-size: 0.95rem;
+  font-weight: 500;
   color: #fff;
-  background: var(--color-primary);
+  background-color: #0d6efd;
   border: none;
-  border-radius: var(--radius-md);
+  border-radius: 6px;
   cursor: pointer;
-  transition: background var(--transition), transform var(--transition);
 }
 
-.todo-form__button:hover:not(:disabled) {
-  background: var(--color-primary-hover);
-  transform: translateY(-1px);
+button:hover:not(:disabled) {
+  background-color: #0b5ed7;
 }
 
-.todo-form__button:disabled {
-  background: var(--color-primary-disabled);
+button:disabled {
+  opacity: 0.65;
   cursor: not-allowed;
-  transform: none;
-}
-
-/* ── Todo List ── */
-.todo-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.todo-list__status {
-  font-size: 0.9375rem;
-  color: var(--color-text-secondary);
-  padding: 8px 0;
-}
-
-.todo-list__status--error {
-  color: var(--color-error);
-}
-
-/* ── Todo Item ── */
-.todo-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
-  background: var(--color-bg);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  transition: background var(--transition), border-color var(--transition);
-}
-
-.todo-item:hover {
-  background: #eef2ff;
-  border-color: #c7d2fe;
-}
-
-.todo-item__bullet {
-  font-size: 0.875rem;
-  color: var(--color-success);
-  font-weight: 700;
-  flex-shrink: 0;
-}
-
-.todo-item__text {
-  font-size: 0.9375rem;
-  color: var(--color-text-primary);
-  word-break: break-word;
 }

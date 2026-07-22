@@ -1,35 +1,25 @@
 import logging
-from pymongo.collection import Collection
 from pymongo.errors import PyMongoError
 
 logger = logging.getLogger(__name__)
 
-TODO_COLLECTION = "todos"
-
 
 class TodoRepository:
-    """
-    Handles all direct MongoDB operations for the Todo collection.
-    Separates data access from business logic (Single Responsibility Principle).
-    """
-
     def __init__(self, db):
-        self._collection: Collection = db[TODO_COLLECTION]
+        self.collection = db['todos']
 
-    def find_all(self) -> list:
-        """Retrieve all todo documents, excluding internal MongoDB _id."""
+    def find_all(self):
         try:
-            return list(self._collection.find({}, {"_id": 0}))
+            return list(self.collection.find({}, {'_id': 0}))
         except PyMongoError as e:
-            logger.error("Failed to fetch todos from MongoDB: %s", e)
+            logger.error(f"Error fetching todos from mongo: {e}")
             raise
 
-    def create(self, description: str) -> dict:
-        """Insert a new todo document and return it (without _id)."""
+    def create(self, description: str):
         try:
-            document = {"description": description}
-            self._collection.insert_one(document)
-            return {"description": description}
+            doc = {'description': description}
+            self.collection.insert_one(doc)
+            return {'description': description}
         except PyMongoError as e:
-            logger.error("Failed to insert todo into MongoDB: %s", e)
+            logger.error(f"Error inserting todo to mongo: {e}")
             raise
