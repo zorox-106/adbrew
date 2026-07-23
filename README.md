@@ -1,68 +1,98 @@
-# NOTE: DO NOT FORK THIS REPOSITORY. CLONE AND SETUP A STANDALONE REPOSITORY.
+# Adbrew Full-Stack TODO Application
 
-# Adbrew Test!
+A production-ready full-stack TODO application built using **React (Hooks)**, **Django REST Framework**, **MongoDB**, and **Docker**.
 
-Hello! This test is designed to specifically test your Python, React and web development skills. The task is unconventional and has a slightly contrived setup on purpose and requires you to learn basic concepts of Docker on the fly. 
+---
 
+## 🏗 Architecture Overview
 
-# Structure
+The application follows a clean 3-container setup managed via Docker Compose:
 
-This repository includes code for a Docker setup with 3 containers:
-* App: This is the React dev server and runs on http://localhost:3000. The code for this resides in src/app directory.
-* API: This is the backend container that run a Django instance on http://localhost:8000. 
-* Mongo: This is a DB instance running on port 27017. Django views already have code written to connect to this instance of Mongo.
+- **Frontend (`app`)**: React development server running on `http://localhost:3000`. Built using modern **React Hooks** (`useState`, `useEffect`, `useCallback`), modular components, custom hooks, and zero class components.
+- **Backend (`api`)**: Django REST API backend running on `http://localhost:8000`. Built using a 3-layer architecture:
+  - **`views.py`**: Thin HTTP controller handling request parsing, response formatting, and status codes.
+  - **`services.py`**: Business logic layer managing validation and payload processing.
+  - **`repository.py`**: Data access layer managing raw PyMongo queries to MongoDB.
+- **Database (`mongo`)**: MongoDB instance running on port `27017` as the sole persistence engine.
 
-We highly recommend you go through the setup in `Dockerfile` and `docker-compose.yml`. If you are able to understand and explain the setup, that will be a huge differentiator.
+---
 
-# Setup
-1. Clone this repository (DO NOT FORK)
+## 🚀 Quick Start Guide
+
+### Prerequisites
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) installed and running.
+
+### 1. Set Environment Variable
+In your terminal, navigate to the project root directory and export the codebase path:
+```bash
+export ADBREW_CODEBASE_PATH="$(pwd)/src"
 ```
-git clone https://github.com/adbrew/test.git
-```
-2. Change into the cloned directory and set the environment variable for the code path. Replace `path_to_repository` appropriately.
-```
-export ADBREW_CODEBASE_PATH="{path_to_repository}/test/src"
-```
-3. Build container (you only need to build containers for the first time or if you change image definition, i.e., `Dockerfile`). This step will take a good amount of time.
-```
+
+### 2. Build & Start Containers
+Build the Docker images:
+```bash
 docker-compose build
 ```
-4. Once the build is completed, start the containers:
-```
+
+Start all 3 containers in detached mode:
+```bash
 docker-compose up -d
 ```
-5. Once complete, `docker ps` should output something like this:
+
+### 3. Verify Setup
+Check running containers:
+```bash
+docker ps
 ```
-CONTAINER ID   IMAGE               COMMAND                  CREATED         STATUS         PORTS                      NAMES
-e445be7efa61   adbrew_test_api     "bash -c 'cd /src/re…"   3 minutes ago   Up 2 seconds   0.0.0.0:8000->8000/tcp     api
-0fd203f12d8a   adbrew_test_app     "bash -c 'cd /src/ap…"   4 minutes ago   Up 3 minutes   0.0.0.0:3000->3000/tcp     app
-884cb9296791   adbrew_test_mongo   "/usr/bin/mongod --b…"   4 minutes ago   Up 3 minutes   0.0.0.0:27017->27017/tcp   mongo
+
+Access the application:
+- **React Frontend**: `http://localhost:3000`
+- **Django API Endpoint**: `http://localhost:8000/todos/`
+
+---
+
+## 📡 API Reference
+
+| Method | Endpoint | Description | Request Body | Response |
+|--------|----------|-------------|--------------|----------|
+| `GET` | `/todos/` | Retrieve all todo items from MongoDB | None | `[{"description": "Learn Docker"}]` |
+| `POST` | `/todos/` | Create a new todo item in MongoDB | `{"description": "Buy groceries"}` | `{"description": "Buy groceries"}` |
+
+---
+
+## 🛠 Project Structure
+
 ```
-6. Check that you are able to access http://localhost:3000 and http://localhost:8000/todos
-7. If the containers in #5 or #6 are not up, we would like you to use your debugging skills to figure out the issue. Only reach out to us if you've exhausted all possible options. The `app` container may take a good amount of time to start since it will download all package dependencies.
+.
+├── Dockerfile              # Container image definition for API and React App
+├── docker-compose.yml      # Multi-container service orchestrator
+└── src/
+    ├── app/                # React Frontend Application
+    │   └── src/
+    │       ├── api/        # Centralized API fetch helper
+    │       ├── components/ # React components (TodoForm, TodoList, TodoItem)
+    │       ├── hooks/      # Custom React hooks (useTodos)
+    │       ├── App.js      # App composition root
+    │       └── App.css     # Styling
+    └── rest/               # Django REST API Backend
+        └── rest/
+            ├── repository.py # MongoDB PyMongo data access
+            ├── services.py   # Business logic & validation
+            ├── views.py      # Thin DRF API views
+            ├── settings.py   # Django configuration
+            └── urls.py       # URL routing
+```
 
-# Tips
-1. Once containers are up and running, you can view container logs by executing `docker logs -f --tail=100 {container_name}` Replace `container_name` with `app` or `api`(output of `docker ps`)
-2. You can enter the container and inspect it by executing `docker exec -it {container_name} bash` Replace `{container_name}` with `app` or `api` (output of `docker ps`)
-3. Shut all containers using `docker-compose down`
-4. Restart a container using `docker restart {container_name}`
+---
 
+## 🛠 Helpful Commands
 
-# Task
-
-When you run `localhost:3000`, you would see 2 things:
-1. A form with a TODO description textbox and a submit button. On this form submission, the app should interact with the Django backend (`POST http://localhost:8000/todos`) and create a TODO in MongoDB.
-2. A list with hardcoded TODOs. This should be changed to reflect TODOs in the backend (`GET http://localhost:8000/todos`). 
-3. When the form is submitted, the TODO list should refresh again and fetch latest list of TODOs from MongoDB.
-
-# Instructions [IMPORTANT] 
-1. All React code should be implemented using [React hooks](https://reactjs.org/docs/hooks-intro.html) and should not use traditional stateful React components and component lifecycle method.
-2. Do not use Django's model, serializers or SQLite DB. Persist and retrieve all data from the mongo instance. A `db` instance is already present in `views.py`.
-3. Do not bypass the Docker setup. Submissions that do not have proper docker setup will be rejected.
-4. We are looking for developers who have strong fundamentals and can ramp up fast. We expect you to learn and grasp basic React Hooks/Mongo/Docker concepts on the fly.
-5. Do not fork this repository or submit your solution as a PR since this is a public repo and there are other candidates taking the same test. Send us a link to your repo privately.
-6. If you are able to complete the test, we will have a live walkthrough of your code and ask questions to check your understanding.
-7. The code for the actual solution is pretty easy. The code quality in your solution should be production-ready - error handling, abstractions, well-maintainable and modular code. If you're not aware, we recommend reading a bit about software design principles and applying them (both JS and Python). Here are some reading resources to get you started:
-   * https://kinsta.com/blog/python-object-oriented-programming/
-   * https://realpython.com/solid-principles-python/
-   * https://www.toptal.com/python/python-design-patterns
+- **View container logs**:
+  ```bash
+  docker logs -f app
+  docker logs -f api
+  ```
+- **Stop containers**:
+  ```bash
+  docker-compose down
+  ```
